@@ -1,0 +1,386 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170e0d">
+<title>Expediente 001 · Caso Farjana</title>
+<style>
+:root{--bg:#130d0c;--panel:#211615;--paper:#e8d3ae;--ink:#2a1712;--red:#9e2925;--gold:#d8a85d;--muted:#c6b7a1;--line:#60443a;--white:#fff8ed}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#49241d 0,#130d0c 52%);color:var(--white);font:16px/1.55 Georgia,serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{width:min(920px,100%);margin:auto;padding:18px 16px 56px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;color:var(--gold);font:700 11px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase}
+.seal{border:1px solid var(--red);color:#ffb5a8;padding:6px 9px;transform:rotate(-3deg)}
+.hero{position:relative;overflow:hidden;border:1px solid #79503a;border-radius:16px;background:#241512;box-shadow:0 18px 50px #0008}
+.hero img{width:100%;display:block;max-height:440px;object-fit:cover;object-position:center}
+.hero-copy{padding:22px;background:linear-gradient(120deg,#241512,#100b0b)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(30px,7vw,58px);line-height:1.02;color:var(--gold);margin-bottom:8px}
+h2{font-size:clamp(24px,5vw,34px);line-height:1.12;color:var(--gold)}
+h3{font-size:20px;color:var(--gold);margin-bottom:8px}
+.eyebrow{font:700 11px system-ui;letter-spacing:.18em;color:#e1b875;text-transform:uppercase}
+.lead{font-size:18px;color:#f2e3ce;max-width:680px}
+.btn{border:1px solid var(--gold);background:linear-gradient(120deg,#9e2925,#5c1918);color:#fff4df;padding:12px 18px;border-radius:9px;font-weight:bold;box-shadow:0 5px 18px #0005}
+.btn.secondary{background:#2b1c19;border-color:#785746}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.panel{background:linear-gradient(145deg,#281a17,#1a1110);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.doc{border:1px solid #5b4035;background:#241815;border-radius:12px;padding:14px;text-align:left;color:var(--white);min-height:120px}
+.doc small{display:block;color:var(--gold);font:700 10px system-ui;letter-spacing:.12em}
+.doc strong{display:block;margin:6px 0;font-size:17px}
+.doc span{font-size:13px;color:var(--muted)}
+.doc.locked{opacity:.45;filter:grayscale(.6)}
+.doc.done{border-color:#a77a3d}
+.progress{height:8px;background:#100b0a;border-radius:9px;overflow:hidden;margin:10px 0}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font:12px system-ui}
+.paper{background:var(--paper);color:var(--ink);border-radius:10px;padding:20px;box-shadow:inset 0 0 30px #7b4b2722}
+.paper h2,.paper h3{color:#6f211b}
+.paper .eyebrow{color:#8b3024}
+.paper p{white-space:pre-line}
+.evidence{width:100%;border-radius:9px;margin:12px 0;max-height:300px;object-fit:cover;border:1px solid #b38b5d}
+.question{font-weight:bold;font-size:18px;margin:18px 0 8px}
+.answer{width:100%;padding:13px;border-radius:8px;border:1px solid #9c795b;background:#fff9ee;color:#251512;outline:none}
+.answer:focus{border-color:#8e2922;box-shadow:0 0 0 3px #9e292522}
+.choice{display:block;padding:12px;border:1px solid #b99c7b;border-radius:8px;margin:9px 0;background:#f5e8d3;cursor:pointer}
+.choice input{margin-right:8px;accent-color:#8e2922}
+.hintbox,.feedback{padding:12px;border-radius:8px;margin-top:12px;background:#38241e;border:1px solid #75503c;color:#f8e6c9}
+.feedback.good{border-color:#9b8b51}.feedback.bad{border-color:#9e5146}
+.hidden{display:none!important}
+.footer{text-align:center;color:#9e8875;font:11px system-ui;margin-top:28px}
+.tag{display:inline-block;padding:4px 8px;border:1px solid #76533c;border-radius:30px;color:var(--gold);font:700 10px system-ui;letter-spacing:.1em}
+.cipher{text-align:center;font:bold clamp(23px,6vw,38px) monospace;letter-spacing:.12em;color:#6e241e;background:#f2dfbd;border-radius:8px;padding:18px 8px}
+.audio-note{padding:14px;border:1px dashed #a27b50;border-radius:9px;background:#f3e2c4;color:#40251b}
+.final-photo{width:100%;border-radius:10px;margin-top:12px;display:block}
+.scene-slot{margin:14px 0;border:1px solid #b38b5d;border-radius:10px;overflow:hidden;background:#241815}
+.scene-slot img{display:block;width:100%;max-height:360px;object-fit:cover}
+.scene-placeholder{padding:18px;text-align:center;color:#e5cda8;background:linear-gradient(135deg,#2b1916,#120d0c);font:13px/1.5 system-ui}
+.scene-placeholder strong{display:block;color:var(--gold);font:700 12px system-ui;letter-spacing:.12em;margin-bottom:6px}
+.awards{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.award{border:1px solid #87613e;border-radius:20px;padding:6px 10px;color:#e8c58d;font:12px system-ui;background:#211512}
+.award.locked{opacity:.38;filter:grayscale(1)}
+.album-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.memory-card{border:1px solid #76533c;border-radius:10px;overflow:hidden;background:#201411}
+.memory-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.memory-card .memory-caption{padding:10px;font:13px/1.45 system-ui;color:#f1dfc7;white-space:pre-wrap;overflow-wrap:anywhere}
+.memory-card button{margin:0 10px 10px}
+.album-form{display:grid;gap:10px;margin-top:14px}
+.album-form input[type=text]{width:100%;padding:12px;border-radius:8px;border:1px solid #9c795b;background:#fff9ee;color:#251512}
+.album-form input[type=file]{width:100%;color:#ead6b8;font:13px system-ui}
+.album-note{font:12px/1.5 system-ui;color:#c6b7a1}
+.ending-line{text-align:center;color:var(--gold);font-size:clamp(23px,5vw,34px);font-style:italic;margin:26px 0 8px}
+.album-empty{padding:18px;text-align:center;border:1px dashed #87613e;border-radius:10px;color:#c6b7a1;font:13px/1.5 system-ui}
+@media(max-width:390px){.album-grid{grid-template-columns:1fr}}
+@media(min-width:700px){.hero-copy{padding:28px 34px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:390px){.wrap{padding:12px}.grid{grid-template-columns:1fr}.top{font-size:9px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><span>D.E.S.C.U.B.R.I.M.I.E.N.T.O. · Archivo central</span><span class="seal">Confidencial</span></div>
+
+<section id="welcome" class="hero">
+  <img src="assets/portada.jpg" alt="Portada ilustrada del expediente Caso Farjana">
+  <div class="hero-copy">
+    <div class="eyebrow">Departamento de Investigación de Personas Extraordinarias</div>
+    <h1>EXPEDIENTE 001<br><span style="color:#f2dfc4">CASO FARJANA</span></h1>
+    <p class="lead">Hola, investigada. Tu nombre ha aparecido en un expediente muy especial. Prepárate para resolver siete pruebas, descubrir pistas y revisar algunos recuerdos.</p>
+    <p style="color:var(--gold);font-style:italic;font-size:20px">¿Lista para comenzar?</p>
+    <button class="btn" id="start">⌕ Iniciar investigación</button>
+  </div>
+</section>
+
+<section id="dashboard" class="hidden">
+  <div class="panel">
+    <div class="eyebrow">Estado de la investigación</div>
+    <h2>Documentos desbloqueados</h2>
+    <div class="meta"><span id="progressText">0 de 7 documentos resueltos</span><span id="progressPct">0%</span></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="eyebrow" style="margin-top:14px">Insignias obtenidas</div>
+    <div class="awards" id="awards"></div>
+    <div class="meta" style="margin:8px 0 14px"><span id="attemptStats">Intentos: 0</span><span id="hintStats">Pistas utilizadas: 0</span></div>
+    <div class="grid" id="docGrid"></div>
+    <p class="footer">El expediente se guarda en este dispositivo. Puedes regresar más tarde.</p>
+  </div>
+</section>
+
+<section id="stage" class="hidden">
+  <div class="panel">
+    <div class="meta"><span id="stageNo">DOCUMENTO 001</span><span id="stageStatus">EN INVESTIGACIÓN</span></div>
+    <div class="paper" id="paper"></div>
+    <div class="question" id="question"></div>
+    <div id="answerArea"></div>
+    <div class="actions">
+      <button class="btn" id="check">Comprobar respuesta</button>
+      <button class="btn secondary" id="hintBtn">Solicitar pista 1/3</button>
+      <button class="btn secondary" id="back">Volver al expediente</button>
+    </div>
+    <div id="hintBox" class="hintbox hidden"></div>
+    <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="ending" class="hidden">
+  <div class="panel">
+    <div class="tag">RESOLUCIÓN FINAL · APERTURA AUTORIZADA</div>
+    <div class="paper" style="margin-top:14px">
+      <div class="eyebrow">Dictamen del departamento</div>
+      <h2>Querida Farjana:</h2>
+      <p>Después de una larga investigación, el departamento ha llegado a una conclusión: existen personas que, sin proponérselo, terminan dejando recuerdos bonitos en la vida de los demás.</p>
+      <p>Algunas llegan sin hacer demasiado ruido y, con su alegría, espontaneidad y manera particular de ser, consiguen convertir momentos normales en recuerdos extraordinarios.</p>
+      <p>Hoy no queremos investigar más. Hoy queremos celebrar.</p>
+      <h2>¡Feliz cumpleaños, Farjana!</h2>
+      <p>Que la vida te regale muchísimas razones para sonreír, nuevas aventuras, sueños cumplidos y personas que te quieran bonito.</p>
+      <p style="margin-top:24px">Atentamente,<br><strong>El investigador anónimo.</strong></p>
+    </div>
+
+    <div class="audio-note" style="margin-top:14px">
+      <div class="eyebrow">COMUNICACIÓN FINAL · CLASIFICACIÓN RESERVADA</div>
+      <h3 style="margin:8px 0 12px;color:#6f211b">Última nota del investigador</h3>
+      <p><em>«Hay investigaciones que comienzan buscando respuestas y terminan recordándonos lo importante que es detenernos a reconocer a las personas que dejan huellas bonitas en nuestra vida.</em></p>
+      <p><em>Este expediente nunca tuvo la intención de encontrar culpables. Su verdadero propósito era recordarte que tu alegría, tu espontaneidad y tu manera de ser merecen ser celebradas.</em></p>
+      <p><em>La investigación termina aquí. Los buenos recuerdos, no».</em></p>
+      <p style="margin-bottom:0"><strong>El investigador anónimo.</strong></p>
+    </div>
+
+    <div id="photoSlot" class="scene-slot">
+      <img src="assets/fotofinal.jpg" alt="Fotografía de la revelación" class="final-photo"
+           onload="this.nextElementSibling.style.display='none'"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <div class="scene-placeholder">
+        <strong>FOTOGRAFÍA RESERVADA</strong>
+        La fotografía real aparecerá aquí cuando se incorpore el archivo <code>fotofinal.jpg</code>.
+      </div>
+    </div>
+
+    <section class="panel" id="memoryAlbum" style="margin-top:18px">
+      <div class="eyebrow">Un capítulo que queda abierto</div>
+      <h2>Nuestros recuerdos</h2>
+      <p>Hay recuerdos que ya vivimos y otros que todavía nos esperan. Este espacio queda para guardar fotografías de experiencias pasadas y de las que vendrán.</p>
+      <div class="album-form">
+        <label for="memoryPhoto" class="eyebrow">Añadir una fotografía</label>
+        <input id="memoryPhoto" type="file" accept="image/*">
+        <label for="memoryCaption" class="eyebrow">¿Qué recuerdo quieres guardar?</label>
+        <input id="memoryCaption" type="text" maxlength="140" placeholder="Guarda aquí esta experiencia…">
+        <button class="btn" id="saveMemory" type="button">＋ Guardar recuerdo</button>
+        <p class="album-note">Tus fotografías y textos se guardan en este navegador y dispositivo. No se publican ni se envían a ningún servidor. Si cambias de celular o navegador, el álbum no se transfiere automáticamente.</p>
+      </div>
+      <div id="memoryAlbumGrid" class="album-grid" aria-live="polite"></div>
+      <div id="memoryEmpty" class="album-empty">Este álbum está esperando su primera historia. Puedes empezar con un recuerdo bonito o dejarlo para la próxima aventura.</div>
+    </section>
+
+    <p class="ending-line">Esta historia continuará…</p>
+    <p style="text-align:center;color:#e8d3ae;font-style:italic">Porque todavía quedan lugares por conocer, momentos por vivir y recuerdos por guardar.</p>
+    <div class="actions"><button class="btn secondary" id="restart">Volver a revisar el expediente</button></div>
+  </div>
+</section>
+
+<div class="footer">EXPEDIENTE 001 · No divulgar sin autorización del departamento.</div>
+</main>
+
+<script>
+const docs=[
+{title:'Identidad bajo sospecha',type:'text',body:'El departamento ha recibido información sobre una persona que reúne características poco comunes. Los registros indican que su nombre aparece relacionado con varios acontecimientos que merecen investigación. La identidad está parcialmente protegida. Tu primera misión consiste en reconstruirla.',question:'Reconstruye el nombre completo de la investigada.',hints:['El nombre está compuesto por tres palabras.','La primera comienza por F y tiene siete letras.','La segunda es Esther y el apellido comienza por M.'],answers:['farjana esther maldonado','farjana maldonado'],exact:'farjana esther maldonado',partial:'farjana maldonado',success:'Identidad confirmada. La investigada ha sido localizada. Se recomienda no informarle todavía sobre el motivo de esta investigación.',error:'La identidad no coincide con los registros. El departamento recomienda revisar la ficha.'},
+{title:'El primer registro',type:'text',body:'El archivo fotográfico contiene evidencia de una celebración del Día del Padre. En el registro aparece una joven con antifaz, camisa blanca y short negro. Los informes describen una personalidad alegre y espontánea, capaz de llamar la atención sin proponérselo. Necesitamos establecer la fecha de aquel primer encuentro.',question:'¿En qué fecha ocurrió el primer encuentro? Escribe día, mes y año.',hints:['Ocurrió en 2023.','El día es un número primo entre 15 y 20; el mes es el sexto del calendario.','Día 17, mes 06, año 2023.'],answers:['17/06/2023','17-06-2023','17.06.2023','17 de junio de 2023','junio 17 de 2023','17 junio 2023'],exact:'17/06/2023',success:'Fecha confirmada. El departamento reconoce que aquel registro terminó teniendo más importancia de la inicialmente prevista.',error:'La fecha no coincide con el archivo. Revisa el día, el mes y el año.'},
+{title:'El vehículo del incidente',type:'text',body:'Existe un segundo recuerdo en los archivos. No corresponde al primer encuentro. Los testimonios hablan de una jornada con muchas risas, complicidad y un trato especialmente bonito. Sin embargo, el ambiente cambió y terminó produciéndose una discusión bastante intensa. El investigador sufrió posteriormente un incidente relacionado con un vehículo de dos ruedas. El departamento necesita identificar el vehículo.',question:'¿Qué vehículo aparece involucrado?',hints:['Tiene dos ruedas y motor.','Suele utilizarse para desplazamientos por carretera.','Comienza por M y también se conoce coloquialmente como moto.'],answers:['motocicleta','moto','motocicleta de motor'],exact:'motocicleta',success:'Vehículo identificado. El investigador reconoce que aquel día su serenidad no estaba en su mejor momento. El departamento decide no abrir una investigación adicional sobre sus habilidades de conducción.',error:'El vehículo sigue sin identificarse. Revisa las pistas del informe.'},
+{title:'Mensaje interceptado',type:'text',body:'El departamento interceptó una comunicación que podría contener información importante. El mensaje está cifrado. Para descifrarlo, deberás utilizar el alfabeto como referencia.',question:'¿Qué palabra se esconde en el mensaje?',hints:['Cada número representa una letra.','El número 1 representa la A, el 2 la B y así sucesivamente.','La palabra tiene siete letras y es algo que suele acompañar a los momentos felices.'],answers:['sonrisa','una sonrisa'],exact:'sonrisa',success:'Mensaje descifrado. El departamento considera que esta palabra aparece con demasiada frecuencia en los testimonios relacionados con la investigada.',error:'El mensaje continúa cifrado. Comprueba la correspondencia entre números y letras.'},
+{title:'Mensaje del investigador',type:'text',body:'Durante la revisión del expediente apareció una comunicación escrita del investigador principal. El documento estaba marcado como confidencial y fue incorporado al archivo como evidencia reservada. Lee atentamente el mensaje: su contenido permitirá resolver el siguiente interrogante.',question:'¿Qué dos características de la investigada se destacan expresamente en el mensaje?',hints:['Son características de su personalidad.','El mensaje menciona la alegría y la espontaneidad.','Las dos palabras son ALEGRÍA y ESPONTANEIDAD.'],answers:['alegria y espontaneidad','espontaneidad y alegria','alegria espontaneidad','alegría y espontaneidad','espontaneidad y alegría'],exact:'alegria y espontaneidad',success:'Mensaje analizado. El investigador parece estar demasiado familiarizado con el expediente. Se recomienda investigar también al investigador.',error:'La respuesta no recoge las dos características mencionadas. Vuelve a revisar la comunicación reservada.'},
+{title:'Reconstrucción de los hechos',type:'choice',body:'El departamento ha encontrado dos registros independientes. El primero corresponde al encuentro durante una celebración del Día del Padre. El segundo contiene una historia de complicidad, discusión y un incidente relacionado con una motocicleta. Algunas personas han intentado mezclar ambos acontecimientos. Tu misión es determinar cuál conclusión está respaldada por los documentos.',question:'Selecciona la única afirmación correcta.',choices:['A. La caída de la motocicleta ocurrió el día del primer encuentro.','B. Los dos acontecimientos ocurrieron el mismo día.','C. El primer encuentro está fechado el 17 de junio de 2023 y la fecha del episodio de la motocicleta no está establecida.','D. El episodio de la motocicleta ocurrió antes del primer encuentro.'],correct:2,hints:['No todos los recuerdos tienen una fecha registrada.','El primer encuentro sí tiene fecha confirmada; el segundo no.','Busca la opción que respeta esa diferencia sin inventar acontecimientos.'],success:'Excelente trabajo. La investigada ha demostrado una capacidad sorprendente para distinguir hechos documentados de rumores. El departamento aprueba esta reconstrucción.',error:'Esa conclusión mezcla hechos o añade información que no consta en el expediente.'},
+{title:'Dictamen final',type:'choice',body:'Después de analizar las pruebas, revisar los registros, leer las comunicaciones y reconstruir los acontecimientos, el departamento ha llegado a una conclusión. Sin embargo, antes de cerrar el expediente, necesitamos que la investigada determine cuál era el verdadero propósito de esta investigación.',question:'¿Por qué se abrió realmente el expediente?',choices:['A. Para investigar un accidente de motocicleta.','B. Para encontrar a la persona capaz de resolver todos los acertijos.','C. Para reconocer y celebrar a una persona que merece una ocasión especial.','D. Para determinar quién tuvo la culpa de aquella discusión.'],correct:2,hints:['El expediente no busca culpables.','No se trata de un accidente ni de una investigación policial real.','Hoy es un día especial para la investigada.'],success:'DICTAMEN APROBADO. La investigada ha resuelto satisfactoriamente el expediente. Se autoriza la apertura del documento de resolución.',error:'El departamento considera que todavía no has descubierto el verdadero motivo de esta investigación.'}
+];
+
+const $=id=>document.getElementById(id);
+let state={started:false,done:[],hints:{},attempts:{},current:0};
+try{const saved=JSON.parse(localStorage.getItem('exp001_farjana')||'null');if(saved)state={...state,...saved}}catch(e){}
+function save(){localStorage.setItem('exp001_farjana',JSON.stringify(state))}
+function show(id){['welcome','dashboard','stage','ending'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function renderDash(){
+  let n=state.done.length;
+  let totalAttempts=Object.values(state.attempts||{}).reduce((a,b)=>a+b,0);
+  let totalHints=Object.values(state.hints||{}).reduce((a,b)=>a+b,0);
+  $('attemptStats').textContent=`Intentos registrados: ${totalAttempts}`;
+  $('hintStats').textContent=`Pistas utilizadas: ${totalHints}`;
+  $('progressText').textContent=`${n} de 7 documentos resueltos`;
+  $('progressPct').textContent=Math.round(n/7*100)+'%';
+  $('progressBar').style.width=(n/7*100)+'%';
+  $('docGrid').innerHTML='';
+  renderAwards();
+  docs.forEach((d,i)=>{
+    let unlocked=i===0||state.done.includes(i-1)||state.done.includes(i);
+    let b=document.createElement('button');
+    b.className='doc'+(!unlocked?' locked':'')+(state.done.includes(i)?' done':'');
+    b.disabled=!unlocked;
+    b.innerHTML=`<small>DOCUMENTO 00${i+1} · ${state.done.includes(i)?'RESUELTO':unlocked?'DISPONIBLE':'BLOQUEADO'}</small><strong>${d.title}</strong><span>${state.done.includes(i)?'Volver a consultar':'Abrir documento'}</span>`;
+    b.onclick=()=>openDoc(i);
+    $('docGrid').appendChild(b);
+  });
+}
+const sceneFiles=['escena-01-investigadora.jpg','escena-02-primer-encuentro.jpg','escena-03-motocicleta.jpg','escena-04-evidencias.jpg','escena-01-investigadora.jpg','escena-04-evidencias.jpg','escena-05-revelacion.jpg'];
+const sceneLabels=['La investigadora principal','El primer registro','El incidente sobre dos ruedas','Mesa de evidencias','Mensaje escrito del investigador','Reconstrucción de los hechos','Revelación de cumpleaños'];
+function sceneMarkup(i){
+  const file=sceneFiles[i];
+  return `<div class="scene-slot"><img src="assets/${file}" alt="${sceneLabels[i]}" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="scene-placeholder"><strong>ILUSTRACIÓN DEL DOCUMENTO 00${i+1}</strong>Espacio reservado para <code>${file}</code>. Se incorporará manualmente al finalizar el montaje.</div></div>`;
+}
+function renderAwards(){
+  const names=['Identidad confirmada','Primer recuerdo fechado','Incidente identificado','Código descifrado','Mensaje analizado','Hechos reconstruidos','Expediente resuelto'];
+  $('awards').innerHTML=names.map((n,i)=>`<span class="award ${state.done.includes(i)?'':'locked'}">${state.done.includes(i)?'✦':'◇'} ${n}</span>`).join('');
+}
+function openDoc(i){
+  $('check').onclick=check;
+  $('check').textContent='Comprobar respuesta';
+  state.current=i;save();
+  const d=docs[i];
+  $('stageNo').textContent=`DOCUMENTO 00${i+1}`;
+  $('stageStatus').textContent=state.done.includes(i)?'RESUELTO':'EN INVESTIGACIÓN';
+  $('paper').innerHTML=`<div class="eyebrow">Evidencia clasificada · 00${i+1}</div><h2>${d.title}</h2><p>${d.body}</p>${sceneMarkup(i)}${i===3?'<div class="cipher">19 – 15 – 14 – 18 – 9 – 19 – 1</div><p style="text-align:center;font-size:11px">SISTEMA DE CIFRADO A1Z26</p>':''}${i===4?'<div class="audio-note" style="margin-top:14px"><div class="eyebrow">COMUNICACIÓN CONFIDENCIAL · DOCUMENTO 005</div><h3 style="margin:8px 0 12px;color:#6f211b">Mensaje del investigador</h3><p><em>«Hay detalles que no necesitan una fotografía para permanecer en la memoria. A veces basta recordar una conversación, una ocurrencia inesperada o esa forma tan particular de disfrutar la vida.</em></p><p><em>En este expediente hay dos características que aparecen repetidamente en los registros y que resultan imposibles de ignorar: la alegría y la espontaneidad».</em></p><p style="margin-bottom:0"><strong>Atentamente,<br>El investigador anónimo.</strong></p><hr style="border:0;border-top:1px dashed #a27b50;margin:12px 0"><p style="font-size:12px;margin:0">NOTA: El contenido de esta comunicación será utilizado como evidencia para resolver el siguiente interrogante.</p></div>':''}`;
+  $('question').textContent=d.question;
+  let area=$('answerArea');area.innerHTML='';
+  if(d.type==='choice'){
+    d.choices.forEach((c,j)=>{
+      let lab=document.createElement('label');lab.className='choice';
+      lab.innerHTML=`<input type="radio" name="choice" value="${j}"> ${c}`;
+      area.appendChild(lab);
+    });
+  }else{
+    let inp=document.createElement('input');inp.className='answer';inp.id='answer';inp.placeholder='Escribe tu respuesta…';inp.autocomplete='off';area.appendChild(inp);
+  }
+  $('hintBox').classList.add('hidden');$('feedback').classList.add('hidden');
+  let h=state.hints[i]||0;
+  $('hintBtn').textContent=h>=3?'Pistas agotadas':`Solicitar pista ${h+1}/3`;
+  $('hintBtn').disabled=h>=3;
+  $('check').textContent=state.done.includes(i)?'Comprobar nuevamente':'Comprobar respuesta';
+  show('stage');
+}
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,' ').trim().replace(/\s+/g,' ')}
+function lev(a,b){
+  let dp=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=1;j<=b.length;j++)dp[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return dp[a.length][b.length];
+}
+function check(){
+  let i=state.current,d=docs[i],ok=false,partial=false;
+  if(d.type==='choice'){
+    let sel=document.querySelector('input[name="choice"]:checked');
+    ok=!!sel&&Number(sel.value)===d.correct;
+  }else{
+    let val=$('answer').value.trim(),v=norm(val);
+    if(!v){feedback('Escribe una respuesta antes de continuar.','bad');return}
+    ok=d.answers.some(a=>{let x=norm(a);return v===x||(v.length>=6&&x.length>=6&&lev(v,x)<=Math.max(1,Math.floor(x.length*.12)))});
+    if(i===0&&v===norm('farjana maldonado')){ok=false;partial=true}
+  }
+  state.attempts[i]=(state.attempts[i]||0)+1;save();
+  if(ok){
+    if(!state.done.includes(i))state.done.push(i);
+    save();feedback(d.success,'good');
+    $('stageStatus').textContent='RESUELTO';
+    $('check').textContent=i===6?'Abrir resolución final':'Continuar';
+    $('check').onclick=()=>{
+      if(i===6){
+        show('ending');renderMemoryAlbum();
+      }else{renderDash();show('dashboard')}
+    };
+  }else if(partial){
+    feedback('Identidad parcialmente reconstruida. Falta el segundo nombre para cerrar la ficha.','bad');
+  }else{
+    feedback(d.error,'bad');
+  }
+}
+function feedback(msg,kind){$('feedback').textContent=msg;$('feedback').className='feedback '+kind}
+
+// Álbum privado: las fotografías se almacenan localmente mediante IndexedDB.
+let memoryDBPromise;
+function memoryDB(){
+  if(!('indexedDB' in window))return Promise.reject(new Error('IndexedDB no disponible'));
+  if(!memoryDBPromise){
+    memoryDBPromise=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('exp001_farjana_album',1);
+      req.onupgradeneeded=()=>{
+        const db=req.result;
+        if(!db.objectStoreNames.contains('memories'))db.createObjectStore('memories',{keyPath:'id',autoIncrement:true});
+      };
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+  }
+  return memoryDBPromise;
+}
+async function getMemories(){
+  const db=await memoryDB();
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction('memories','readonly');
+    const req=tx.objectStore('memories').getAll();
+    req.onsuccess=()=>resolve(req.result||[]);
+    req.onerror=()=>reject(req.error);
+  });
+}
+async function renderMemoryAlbum(){
+  const grid=$('memoryAlbumGrid'),empty=$('memoryEmpty');
+  if(!grid)return;
+  grid.innerHTML='';
+  try{
+    const items=await getMemories();
+    empty.style.display=items.length?'none':'block';
+    items.sort((a,b)=>b.id-a.id).forEach(item=>{
+      const card=document.createElement('article');card.className='memory-card';
+      const img=document.createElement('img');img.src=URL.createObjectURL(item.blob);img.alt=item.caption||'Recuerdo guardado';
+      const cap=document.createElement('div');cap.className='memory-caption';cap.textContent=item.caption||'Un recuerdo para volver a visitar.';
+      const del=document.createElement('button');del.className='btn secondary';del.type='button';del.textContent='Eliminar';
+      del.onclick=async()=>{
+        const db=await memoryDB();
+        await new Promise((resolve,reject)=>{
+          const tx=db.transaction('memories','readwrite');
+          tx.objectStore('memories').delete(item.id);
+          tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+        });
+        renderMemoryAlbum();
+      };
+      card.append(img,cap,del);grid.appendChild(card);
+    });
+  }catch(e){
+    empty.textContent='Este navegador no permite guardar el álbum localmente. Puedes conservar tus fotografías en la galería del teléfono.';
+    empty.style.display='block';
+  }
+}
+$('saveMemory').addEventListener('click',async()=>{
+  const file=$('memoryPhoto').files[0],caption=$('memoryCaption').value.trim();
+  if(!file){alert('Primero selecciona una fotografía.');return}
+  if(!file.type.startsWith('image/')){alert('Selecciona un archivo de imagen.');return}
+  if(file.size>12*1024*1024){alert('La fotografía debe pesar menos de 12 MB.');return}
+  try{
+    const db=await memoryDB();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('memories','readwrite');
+      tx.objectStore('memories').add({blob:file,caption:caption||'Un recuerdo para volver a visitar.',createdAt:Date.now()});
+      tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
+    });
+    $('memoryPhoto').value='';$('memoryCaption').value='';
+    renderMemoryAlbum();
+  }catch(e){alert('No fue posible guardar la fotografía en este navegador. Puedes intentar con otra imagen.')}
+});
+
+$('answerArea').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&$('check').onclick===check){e.preventDefault();$('check').click()}
+});
+$('start').onclick=()=>{state.started=true;save();renderDash();show('dashboard')};
+$('check').onclick=check;
+$('hintBtn').onclick=()=>{
+  let i=state.current,d=docs[i],n=state.hints[i]||0;
+  if(n>=3)return;
+  state.hints[i]=n+1;save();
+  $('hintBox').classList.remove('hidden');
+  $('hintBox').innerHTML=`<strong>PISTA ${n+1} · INFORMACIÓN DEL INVESTIGADOR</strong><br>${d.hints[n]}${n===2?'<br><em>El departamento deja constancia de que esta ayuda fue solicitada voluntariamente.</em>':''}`;
+  $('hintBtn').textContent=n+1>=3?'Pistas agotadas':`Solicitar pista ${n+2}/3`;
+  if(n+1>=3)$('hintBtn').disabled=true;
+};
+$('back').onclick=()=>{renderDash();show('dashboard')};
+$('restart').onclick=()=>{renderDash();show('dashboard')};
+
+if(state.started){renderDash();show('dashboard')}else show('welcome');
+</script>
+</body>
+</html>

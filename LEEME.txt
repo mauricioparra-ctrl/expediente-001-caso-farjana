@@ -1,0 +1,60 @@
+EXPEDIENTE 001 – CASO FARJANA
+VERSION DE TRABAJO · MEDIOS DE CARGA MANUAL PENDIENTES
+
+ABRIR LA APLICACION
+1. Descomprime el archivo ZIP.
+2. Mantén index.html y la carpeta assets juntos.
+3. Abre index.html con Chrome o un navegador moderno.
+4. La experiencia funciona sin instalar aplicaciones y no requiere servidor para la prueba local.
+
+QUE YA ESTA IMPLEMENTADO
+- Portada y entrada a la investigación.
+- Siete documentos con el contenido aprobado.
+- Desbloqueo secuencial de pruebas.
+- Tres pistas progresivas por documento.
+- Validación de respuestas con tolerancia a mayúsculas, tildes, espacios y formatos equivalentes.
+- Reconocimiento parcial del nombre en el documento 001, sin aprobarlo hasta completar el nombre.
+- Registro local de intentos, pistas, documentos resueltos e insignias.
+- Barra de progreso y tablero de documentos.
+- Resolución final, carta de cumpleaños y firma “El investigador anónimo”.
+- Espacios reservados para ilustraciones, audio y fotografía, con mensajes provisionales si los archivos aún no existen.
+- Cierre emocional con la frase “Esta historia continuará…” y un álbum interactivo de recuerdos.
+- Diseño adaptable a teléfonos y computadores.
+
+CARGA MANUAL DE LAS CINCO ILUSTRACIONES
+Copia los archivos JPG dentro de la carpeta assets, respetando exactamente estos nombres:
+1. escena-01-investigadora.jpg       Farjana como investigadora.
+2. escena-02-primer-encuentro.jpg    Recreación del primer encuentro.
+3. escena-03-motocicleta.jpg         Episodio de la motocicleta.
+4. escena-04-evidencias.jpg          Los tres personajes revisando evidencias.
+5. escena-05-revelacion.jpg          Escena final de cumpleaños.
+
+La aplicación reutiliza la ilustración de la investigadora y la mesa de evidencias en los documentos donde corresponde. No es necesario crear siete imágenes diferentes.
+
+CARGA MANUAL DEL AUDIO
+- Copia la grabación dentro de assets.
+- Nombre exacto: voz-investigador.mp3
+- Se reproduce en el documento 005 y en la resolución final.
+- Si la grabación está en M4A, conviértela a MP3 antes de copiarla.
+
+CARGA MANUAL DE LA FOTOGRAFIA REAL
+- Copia la fotografía elegida dentro de assets.
+- Nombre exacto: revelacion.jpg
+- Se mostrará únicamente en la resolución final.
+- No se utiliza en las pruebas anteriores.
+
+IMPORTANTE SOBRE LOS NOMBRES
+Los nombres de archivo distinguen mayúsculas y minúsculas en algunos servicios de publicación. Escríbelos exactamente como aparecen arriba.
+
+PROGRESO Y PRIVACIDAD
+El avance se guarda en el almacenamiento local del navegador y dispositivo. No se sincroniza entre teléfonos ni entre navegadores. Si se borra el almacenamiento del navegador, puede perderse el progreso. Como es una aplicación estática, su contenido y respuestas pueden inspeccionarse técnicamente; no almacenes contraseñas ni información privada.
+
+ALBUM “NUESTROS RECUERDOS”
+- Al terminar el expediente, Farjana podrá seleccionar fotografías desde su teléfono y añadir una descripción breve.
+- Cada recuerdo se guarda en el almacenamiento local del navegador mediante IndexedDB.
+- Puede agregar y eliminar recuerdos desde el propio álbum.
+- Las fotografías NO se suben a internet ni se envían al creador del sitio.
+- El álbum queda asociado al mismo navegador y dispositivo. No se sincroniza automáticamente con otro teléfono o navegador; si se borra el almacenamiento del navegador, se pueden perder las fotografías guardadas.
+
+PUBLICACION
+Esta versión todavía no está publicada. Cuando esté aprobada y tenga los medios incorporados, podrá publicarse gratuitamente como sitio estático, por ejemplo en GitHub Pages, para compartir un único enlace por WhatsApp.
